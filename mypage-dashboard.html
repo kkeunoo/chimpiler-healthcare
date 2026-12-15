@@ -1,0 +1,158 @@
+{% extends 'templates/layout.html' %}
+
+{% block title %}
+<title>마이페이지 | CHIMPILER</title>
+{% endblock %}
+
+{% block script %}
+{% endblock %}
+
+{% block main %}
+<main class="page-section">
+    <div class="container mypage-layout">
+        <nav class="card side-nav">
+            <h2 style="padding:0 14px">마이페이지</h2>
+            <a class="active" href="/mypage">⌂ 대시보드</a>
+            <a href="/mypage/orders">▣ 주문·배송조회</a>
+            <a href="/mypage/reservations">◷ 예약구매 내역</a>
+            <a href="/mypage/inquiries">○ 1:1 문의</a>
+            <a href="/mypage/profile">♙ 회원정보 수정</a>
+        </nav>
+        <section>
+            <header class="page-heading">
+                <span class="eyebrow">MY PAGE</span>
+                <h1 class="page-title">{{ request.session.get('user_name') }}님, 안녕하세요</h1>
+            </header>
+            <article class="panel" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:16px">
+                <div>
+                    <span class="badge warning">GOLD</span>
+                    <h2 style="margin-bottom:4px">{{ request.session.get('user_name') }}({{ request.session.get('user_id') }}) 님</h2>
+                    <span class="muted">포인트 <strong class="success-text">12,450P</strong> · 쿠폰 <strong
+                            class="success-text">3장</strong>
+                    </span>
+                </div>
+                <div>
+                    <strong>기본 배송지</strong>
+                    {% if contact_details %}
+                    {% for users in contact_details %}
+                    <p class="muted"><strong>주소지</strong> {{users.user_addr}}<br><strong>연락처</strong> {{users.user_phone}}</p>
+                    {% endfor %}
+                    {% endif %}
+                </div>
+            </article>
+            <section class="dashboard-cards">
+                <article class="card metric">
+                    <span>결제완료</span>
+                    <div class="metric-value success-text">{{payment_completed_count}} 건</div>
+                </article>
+                <article class="card metric">
+                    <span>예약완료</span>
+                    <div class="metric-value success-text">{{reservation_completed_count}} 건</div>
+                </article>
+                <article class="card metric">
+                    <span>답변완료</span>
+                    <div class="metric-value success-text"> {{inquiry_repiled_count}} 건</div>
+                </article>
+                <article class="card metric">
+                    <span>배송완료</span>
+                    <div class="metric-value success-text">{{delivery_completed_count}} 건</div>
+                </article>
+            </section>
+            <article class="panel" style="margin-top:16px;border-color:var(--purple)">
+                <div class="section-head" style="margin:0">
+                    <div>
+                        <span class="eyebrow">RESERVATION</span>
+                        <h2>예약관리 현황</h2>
+                    </div>
+                </div>
+
+                {% if reservation_purchase_status %}
+
+                    {% for reservation in reservation_purchase_status %}
+                    <div class="order-card">
+
+                        <img src="{{ reservation.product_image }}"
+                            alt="{{ reservation.product_name }}">
+
+                        <div>
+                            <h3>{{ reservation.product_name }}</h3>
+
+                            <p>
+                                예약 {{ reservation.reservation_turn }} 순위
+                                · 구매 만료 일자
+
+                                <strong class="success-text">
+                                    {% if reservation.reservation_status_name == '구매 가능' %}
+                                        {{ reservation.reservation_expiration }}
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </strong>
+                            </p>
+                        </div>
+
+                        <span class="badge success">
+                            {{ reservation.reservation_status_name }}
+                        </span>
+
+                    </div>
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty-state">
+                        예약구매 내역이 없습니다.
+                    </div>
+
+                {% endif %}
+
+            </article>
+            <div class="split-view" style="margin-top:16px">
+                <section class="panel">
+                    <h2>최근 주문 내역</h2>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>주문일</th>
+                                    <th>상품</th>
+                                    <th>결제금액</th>
+                                    <th>배송상태</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if recent_order_history %}
+                                {% for orders in recent_order_history %}
+                                <tr>
+                                    <td>{{orders.order_sheet_date}}</td>
+                                    <td>{{orders.product_name}}</td>
+                                    <td>{{orders.order_total_price}}</td>
+                                    <td>
+                                        {% if orders.delivery_status_name == '배송대기' %}
+                                        <span class="badge warning">{{orders.delivery_status_name}}</span>
+                                        {% else %}
+                                        <span class="badge success">{{orders.delivery_status_name}}</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <section class="panel">
+                    <h2>최근 문의</h2>
+                    {% if recent_inquiry_history %}
+                    {% for inquiry in recent_inquiry_history%}
+                    <p>[{{inquiry.inquiry_type}}] {{inquiry.inquiry_title}}</p>
+                    <p class="muted">{{inquiry.inquiry_status_name}} · {{inquiry.inquiry_answer_date}}</p>
+                    <hr>
+                    {% endfor %}
+                    {% endif %}
+                </section>
+            </div>
+        </section>
+    </div>
+</main>
+{% endblock %}
