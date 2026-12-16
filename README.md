@@ -1,8 +1,8 @@
-# CHIMPILER HEALTHCARE
+# CHIMPILER | 헬스케어 커머스 웹서비스
 
 건강 기록 기반 상품 추천 및 예약구매 기능을 제공하는 헬스케어 커머스 웹서비스
 
-## 프로젝트 소개
+> 교육 과정에서 제작한 팀 프로젝트의 결과물을 개인 포트폴리오 공개용으로 정리한 저장소입니다.
 
 CHIMPILER HEALTHCARE는 건강관리와 온라인 상품 구매를 하나의
 서비스에서 이용할 수 있도록 구현한 헬스케어 커머스 웹서비스입니다.
@@ -27,43 +27,7 @@ AI 전문인력 양성 교육 과정에서 진행한 첫 번째 팀 프로젝트
 | 초기 담당 영역 | 상품·장바구니·예약구매 |
 | 추가 담당 영역 | 주문·결제·건강관리·커뮤니티 |
 
-## 기술 스택
-
-### 팀 프로젝트 기술 스택
-
-| 구분 | 기술 |
-| --- | --- |
-| Backend | Python, FastAPI |
-| Frontend | HTML5, CSS3, JavaScript, Jinja2 |
-| Database | MySQL, SQLAlchemy, SQLModel |
-| AI / External API | Google Gemini API, Kakao Maps SDK |
-| Collaboration | Git, GitHub, SourceTree |
-| Development Tools | VS Code, DBeaver |
-| Design | ERD, Service Flowchart, WBS, Storyboard |
-
-### 개인 주요 기술 활용
-
-| 기술 | 활용 내용 |
-| --- | --- |
-| Python | 서비스별 백엔드 업무 로직 구현 |
-| FastAPI | 라우터 구성, 요청 데이터 처리 및 응답 반환 |
-| SQL | 데이터 조회·등록·수정·삭제 및 업무 상태 처리 |
-| SQLAlchemy | text(), session.execute()를 활용한 직접 SQL 실행 |
-| Session | 공통 DB 세션을 활용한 데이터 조회 및 변경 |
-| Jinja2 | 데이터베이스 조회 결과와 HTML 화면 연동 |
-| JavaScript | 사용자 이벤트 처리 및 백엔드 요청 연동 |
-| HTML5 / CSS3 | 서비스 화면 및 공통 반응형 레이아웃 구성 |
-| Gemini API | 사용자 질문 분류 및 상담 답변 연계 |
-| Git / GitHub | 개인 브랜치 개발 및 팀 기능 통합 |
-
-백엔드 구현에서는 ORM 모델을 직접 설계하는 방식보다
-SQLAlchemy의 text()와 Session을 활용하여 SQL을 직접 작성하고
-실행하는 방식을 중심으로 개발했습니다.
-
-SQLModel은 공통 Session 사용 범위에서 활용했으며,
-상품 DTO 및 ORM 모델 설계는 팀원의 구현 영역입니다.
-
-## 주요 서비스 기능
+## 주요 기능
 
 ### 상품 및 리뷰
 
@@ -131,7 +95,94 @@ SQLModel은 공통 Session 사용 범위에서 활용했으며,
 
 위 기능은 팀 프로젝트 전체의 구현 범위를 기준으로 정리했습니다.
 
-## 개인 담당 업무
+## 기술 스택
+
+### 팀 프로젝트 기술 스택
+
+| 구분 | 기술 |
+| --- | --- |
+| Backend | Python, FastAPI |
+| Frontend | HTML5, CSS3, JavaScript, Jinja2 |
+| Database | MySQL, SQLAlchemy, SQLModel |
+| AI / External API | Google Gemini API, Kakao Maps SDK |
+| Collaboration | Git, GitHub, SourceTree |
+| Development Tools | VS Code, DBeaver |
+| Design | ERD, Service Flowchart, WBS, Storyboard |
+
+### 개인 주요 기술 활용
+
+| 기술 | 활용 내용 |
+| --- | --- |
+| Python | 서비스별 백엔드 업무 로직 구현 |
+| FastAPI | 라우터 구성, 요청 데이터 처리 및 응답 반환 |
+| SQL | 데이터 조회·등록·수정·삭제 및 업무 상태 처리 |
+| SQLAlchemy | text(), session.execute()를 활용한 직접 SQL 실행 |
+| Session | 공통 DB 세션을 활용한 데이터 조회 및 변경 |
+| Jinja2 | 데이터베이스 조회 결과와 HTML 화면 연동 |
+| JavaScript | 사용자 이벤트 처리 및 백엔드 요청 연동 |
+| HTML5 / CSS3 | 서비스 화면 및 공통 반응형 레이아웃 구성 |
+| Gemini API | 사용자 질문 분류 및 상담 답변 연계 |
+| Git / GitHub | 개인 브랜치 개발 및 팀 기능 통합 |
+
+백엔드 구현에서는 ORM 모델을 직접 설계하는 방식보다
+SQLAlchemy의 text()와 Session을 활용하여 SQL을 직접 작성하고
+실행하는 방식을 중심으로 개발했습니다.
+
+SQLModel은 공통 Session 사용 범위에서 활용했으며,
+상품 DTO 및 ORM 모델 설계는 팀원의 구현 영역입니다.
+
+## 서비스 아키텍처
+
+```mermaid
+flowchart LR
+    U["사용자 / 관리자"]
+    F["HTML / CSS / JavaScript"]
+    B["FastAPI"]
+    J["Jinja2"]
+    S["SQLAlchemy / Session"]
+    D[("MySQL")]
+    A["Google Gemini API"]
+    M["Kakao Maps SDK"]
+
+    U --> F
+    F --> B
+    B --> J
+    J --> F
+    B --> S
+    S --> D
+    F --> A
+    F --> M
+```
+
+FastAPI를 중심으로 사용자 요청을 처리하고,
+데이터베이스 조회 결과를 Jinja2를 통해 화면에 전달합니다.
+
+주요 백엔드 기능은 SQL을 직접 작성하고 Session을 통해
+실행하는 방식으로 구현했습니다.
+
+챗봇은 Gemini API를 활용하여 사용자 질문을 키워드로 분류하고,
+백엔드에서 해당 키워드에 등록된 상담 답변을 조회하는
+방식으로 구성했습니다.
+
+건강관리 기능에서는 사용자 건강정보와 건강 키워드,
+상품 키워드 간의 관계를 활용하여 추천 상품을 구성합니다.
+
+위 다이어그램은 서비스의 주요 구성 요소와 관계를
+설명하기 위해 단순화한 구조입니다.
+
+### 서비스 이용 흐름도 (Service Flowchart)
+
+사용자의 서비스 진입부터 회원 인증, 상품 조회, 구매,
+예약구매, 건강관리 및 관리자 기능까지의 주요 이용 흐름을 설계했습니다.
+
+![CHIMPILER HEALTHCARE Service Flow](docs/design/service-flow.png)
+
+- [서비스 이용 흐름도 원본 보기](docs/design/service-flow.png)
+
+본 흐름도는 프로젝트 개발 당시 작성한 서비스 설계 자료이며,
+최종 구현된 모든 세부 기능과 처리 분기를 포함하지는 않습니다.
+
+## 개인 기여
 
 프로젝트 초기에는 상품, 장바구니 및 예약구매 기능을 담당했습니다.
 
@@ -184,56 +235,25 @@ Git 개발 이력을 기준으로 정리했습니다.
 
 - [개인 개발 기여 내역](docs/CONTRIBUTIONS.md)
 
-## 서비스 구조
+## 팀원 담당 및 AI 활용 범위
 
-```mermaid
-flowchart LR
-    U["사용자 / 관리자"]
-    F["HTML / CSS / JavaScript"]
-    B["FastAPI"]
-    J["Jinja2"]
-    S["SQLAlchemy / Session"]
-    D[("MySQL")]
-    A["Google Gemini API"]
-    M["Kakao Maps SDK"]
+| 구분 | 초기 담당 영역 |
+| --- | --- |
+| 팀장 | 회원 인증, 회원정보, 커뮤니티 및 건강관리 |
+| 정근욱 (본인) | 상품, 장바구니 및 예약구매 |
+| 팀원1 | 주문·결제·배송 및 관리자 기능 |
 
-    U --> F
-    F --> B
-    B --> J
-    J --> F
-    B --> S
-    S --> D
-    F --> A
-    F --> M
-```
+본 프로젝트는 3인 팀 프로젝트로 진행했으며,
+초기 담당 업무를 기반으로 개발을 진행한 후
+기능별 추가 구현, 공동 개발 및 최종 통합 작업을 수행했습니다.
 
-FastAPI를 중심으로 사용자 요청을 처리하고,
-데이터베이스 조회 결과를 Jinja2를 통해 화면에 전달합니다.
+본 저장소는 팀 프로젝트의 최종 결과물을 기반으로 구성한
+개인 포트폴리오용 공개 저장소입니다.
 
-주요 백엔드 기능은 SQL을 직접 작성하고 Session을 통해
-실행하는 방식으로 구현했습니다.
+팀 전체의 개발 결과물과 개인 담당 업무를 구분하여 정리했으며,
+다른 팀원의 개인정보 보호를 위해 팀원명을 익명으로 표기했습니다.
 
-챗봇은 Gemini API를 활용하여 사용자 질문을 키워드로 분류하고,
-백엔드에서 해당 키워드에 등록된 상담 답변을 조회하는
-방식으로 구성했습니다.
-
-건강관리 기능에서는 사용자 건강정보와 건강 키워드,
-상품 키워드 간의 관계를 활용하여 추천 상품을 구성합니다.
-
-위 다이어그램은 서비스의 주요 구성 요소와 관계를
-설명하기 위해 단순화한 구조입니다.
-
-### 서비스 이용 흐름도 (Service Flowchart)
-
-사용자의 서비스 진입부터 회원 인증, 상품 조회, 구매,
-예약구매, 건강관리 및 관리자 기능까지의 주요 이용 흐름을 설계했습니다.
-
-![CHIMPILER HEALTHCARE Service Flow](docs/design/service-flow.png)
-
-- [서비스 이용 흐름도 원본 보기](docs/design/service-flow.png)
-
-본 흐름도는 프로젝트 개발 당시 작성한 서비스 설계 자료이며,
-최종 구현된 모든 세부 기능과 처리 분기를 포함하지는 않습니다.
+개발 과정에서는 생성형 AI를 구현 방향 검토, 코드 작성 및 오류 해결에 활용했습니다. 담당 업무는 모든 코드를 독자적으로 작성했다는 의미가 아닙니다.
 
 ## 주요 업무 로직
 
@@ -275,7 +295,45 @@ flowchart TD
 사용자 예약 신청부터 대기 순번 조회, 취소 및 구매 전환까지
 구현했으며, 팀원이 개발한 관리자 예약 관리 기능과 연계했습니다.
 
-## 데이터베이스 설계
+## 프로젝트 구조
+
+```text
+chimpiler-healthcare/
+├── database/
+│   ├── schema.sql
+│   └── seed.sql
+├── docs/
+│   ├── CONTRIBUTIONS.md
+│   ├── IMPLEMENTATION_NOTES.md
+│   ├── NAMING_REFERENCE.md
+│   └── design/
+│       ├── erd.png
+│       ├── service-flow.png
+│       └── wbs.xlsx
+├── DTO/
+│   └── ProductDTO.py
+├── templates/
+│   ├── layout.html
+│   └── admin-layout.html
+├── static/
+│   ├── css/
+│   └── images/
+├── api.py
+├── products.csv
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── README.md
+└── 서비스별 HTML 파일
+```
+
+개발 과정에서 팀원별로 작성한 백엔드 코드를
+최종 api.py 파일에 통합했습니다.
+
+본 저장소는 개발 당시의 프로젝트 구조를 유지하며,
+공개에 필요한 환경 설정 및 민감정보 정리를 진행했습니다.
+
+## 데이터베이스 및 설계 산출물
 
 회원, 상품, 리뷰, 장바구니, 주문, 결제, 배송, 예약구매,
 건강관리 및 고객지원 기능을 위한 총 25개의 테이블로 구성했습니다.
@@ -324,45 +382,7 @@ ERD는 프로젝트 개발 당시 작성한 설계 자료이며,
 주문·배송 내역 등 개인정보가 포함될 수 있는 데이터를
 제외하는 방향으로 정리했습니다.
 
-## 프로젝트 구조
-
-```text
-chimpiler-healthcare/
-├── database/
-│   ├── schema.sql
-│   └── seed.sql
-├── docs/
-│   ├── CONTRIBUTIONS.md
-│   ├── IMPLEMENTATION_NOTES.md
-│   ├── NAMING_REFERENCE.md
-│   └── design/
-│       ├── erd.png
-│       ├── service-flow.png
-│       └── wbs.xlsx
-├── DTO/
-│   └── ProductDTO.py
-├── templates/
-│   ├── layout.html
-│   └── admin-layout.html
-├── static/
-│   ├── css/
-│   └── images/
-├── api.py
-├── products.csv
-├── requirements.txt
-├── .env.example
-├── .gitignore
-├── README.md
-└── 서비스별 HTML 파일
-```
-
-개발 과정에서 팀원별로 작성한 백엔드 코드를
-최종 api.py 파일에 통합했습니다.
-
-본 저장소는 개발 당시의 프로젝트 구조를 유지하며,
-공개에 필요한 환경 설정 및 민감정보 정리를 진행했습니다.
-
-## 개발 환경 및 실행 참고사항
+## 로컬 실행 안내
 
 본 저장소는 실제 운영 서비스가 아닌 포트폴리오 목적의
 팀 프로젝트 소스코드 공개 저장소입니다.
@@ -424,29 +444,16 @@ python -m uvicorn api:app --reload
 - 실제 운영 환경에서는 추가적인 보안 및 데이터 처리 개선이 필요합니다.
 - 서비스 로고 및 상품 이미지는 교육용 프로젝트 시연을 위해 AI 도구로 생성한 이미지입니다.
 
-## 개발 문서
+## 구현 한계 및 개선 방향
 
-프로젝트의 초기 설계부터 기능 구현, 업무 분담 및 최종 통합까지의
-개발 과정과 개인 기여 내역을 정리했습니다.
+- 기능별 APIRouter 분리를 통한 유지보수성 개선
+- 인증 및 관리자 권한 검증 구조 개선
+- 주문·결제 과정의 트랜잭션 및 동시성 처리 검토
+- 예약 만료 및 재고 관리 로직 개선
+- 외부 API 호출의 서버 측 처리 및 인증정보 보호
+- 주요 업무 로직에 대한 자동화 테스트 구성
 
-| 문서 | 주요 내용 |
-| --- | --- |
-| [개인 개발 기여 내역](docs/CONTRIBUTIONS.md) | 담당 기능, 개발 과정, 기술 활용 및 Git 작업 이력 |
-| [초기 구현 계획](docs/IMPLEMENTATION_NOTES.md) | 화면별 JavaScript·Python 연동 계획 |
-| [초기 네이밍 정의](docs/NAMING_REFERENCE.md) | HTML ID, CSS CLASS 및 변수명 작성 기준 |
-| [ERD](docs/design/erd.png) | 관계형 데이터베이스 설계 |
-| [서비스 이용 흐름도](docs/design/service-flow.png) | 사용자 및 관리자 서비스 이용 흐름 |
-| [WBS 및 간트 차트](docs/design/wbs.xlsx) | 업무 분담, 개발 일정 및 진행 상태 |
-| [Database Schema](database/schema.sql) | 데이터베이스 테이블 및 제약조건 |
-| [Database Seed](database/seed.sql) | 공개용 초기 데이터 |
-
-초기 구현 계획과 네이밍 정의는 개발 당시의 설계 및 협업 기록이며,
-최종 소스코드와 일부 차이가 있을 수 있습니다.
-
-WBS는 프로젝트 관리 기록으로, 담당 업무 수와 완료 상태가
-개인별 개발 기여율이나 단독 구현 여부를 의미하지 않습니다.
-
-## 개발 회고
+## 프로젝트 회고
 
 첫 번째 팀 프로젝트를 통해 데이터베이스 설계부터 화면 구성,
 백엔드 기능 구현 및 기능 통합까지 웹서비스 개발의
@@ -467,32 +474,27 @@ WBS는 프로젝트 관리 기록으로, 담당 업무 수와 완료 상태가
 이후 프로젝트에서는 이러한 경험을 바탕으로 직접 구현하는
 범위를 넓히고 백엔드 개발 역량을 발전시켰습니다.
 
-### 향후 개선 방향
+## 상세 문서
 
-- 기능별 APIRouter 분리를 통한 유지보수성 개선
-- 인증 및 관리자 권한 검증 구조 개선
-- 주문·결제 과정의 트랜잭션 및 동시성 처리 검토
-- 예약 만료 및 재고 관리 로직 개선
-- 외부 API 호출의 서버 측 처리 및 인증정보 보호
-- 주요 업무 로직에 대한 자동화 테스트 구성
+프로젝트의 초기 설계부터 기능 구현, 업무 분담 및 최종 통합까지의
+개발 과정과 개인 기여 내역을 정리했습니다.
 
-## 개발 팀
-
-| 구분 | 초기 담당 영역 |
+| 문서 | 주요 내용 |
 | --- | --- |
-| 팀장 | 회원 인증, 회원정보, 커뮤니티 및 건강관리 |
-| 정근욱 (본인) | 상품, 장바구니 및 예약구매 |
-| 팀원1 | 주문·결제·배송 및 관리자 기능 |
+| [개인 개발 기여 내역](docs/CONTRIBUTIONS.md) | 담당 기능, 개발 과정, 기술 활용 및 Git 작업 이력 |
+| [초기 구현 계획](docs/IMPLEMENTATION_NOTES.md) | 화면별 JavaScript·Python 연동 계획 |
+| [초기 네이밍 정의](docs/NAMING_REFERENCE.md) | HTML ID, CSS CLASS 및 변수명 작성 기준 |
+| [ERD](docs/design/erd.png) | 관계형 데이터베이스 설계 |
+| [서비스 이용 흐름도](docs/design/service-flow.png) | 사용자 및 관리자 서비스 이용 흐름 |
+| [WBS 및 간트 차트](docs/design/wbs.xlsx) | 업무 분담, 개발 일정 및 진행 상태 |
+| [Database Schema](database/schema.sql) | 데이터베이스 테이블 및 제약조건 |
+| [Database Seed](database/seed.sql) | 공개용 초기 데이터 |
 
-본 프로젝트는 3인 팀 프로젝트로 진행했으며,
-초기 담당 업무를 기반으로 개발을 진행한 후
-기능별 추가 구현, 공동 개발 및 최종 통합 작업을 수행했습니다.
+초기 구현 계획과 네이밍 정의는 개발 당시의 설계 및 협업 기록이며,
+최종 소스코드와 일부 차이가 있을 수 있습니다.
 
-본 저장소는 팀 프로젝트의 최종 결과물을 기반으로 구성한
-개인 포트폴리오용 공개 저장소입니다.
-
-팀 전체의 개발 결과물과 개인 담당 업무를 구분하여 정리했으며,
-다른 팀원의 개인정보 보호를 위해 팀원명을 익명으로 표기했습니다.
+WBS는 프로젝트 관리 기록으로, 담당 업무 수와 완료 상태가
+개인별 개발 기여율이나 단독 구현 여부를 의미하지 않습니다.
 
 ## Portfolio
 
