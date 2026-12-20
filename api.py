@@ -151,8 +151,6 @@ def login(request: Request, user_id:str = Form(), user_password:str = Form(), se
     })
     login_check = result.mappings().fetchone()
 
-    print(login_check)
-
     if login_check and login_check['user_status'] == '정지':
         return templates.TemplateResponse(
             request,
@@ -2247,8 +2245,6 @@ def aiHealthData(
     else:
         health_keyword = 'nutrition'
 
-    print('건강 키워드:', health_keyword)
-
     # 키워드에 해당하는 AI 피드백과 의원 검색어 조회
     sql_health_keyword = text('''
         select
@@ -3202,8 +3198,6 @@ def paymentResult(
             url='/',
             status_code=303
         )
-
-    print(payment_result)
 
     return templates.TemplateResponse(request, 'payment-result.html',{
             'payment_result': payment_result
@@ -4602,8 +4596,6 @@ def mypageReservations(request: Request, session: Session = Depends(get_session)
 
     reservationList = result_mypage_reservation.mappings().fetchall()
 
-    # print(' reservationList : ' , reservationList)
-
     return templates.TemplateResponse(request, 'mypage-reservations.html', {
         'reservationList' : reservationList
     })
@@ -4620,9 +4612,6 @@ def mypageReservationCancle(
     ''')
 
     user_id = request.session.get('user_id')
-
-    print('reservation_id 확인용 : ', reservation_id)
-    print('user_id 확인용 : ', user_id)
 
     if user_id == None:
         return RedirectResponse(
@@ -4657,8 +4646,6 @@ def mypageReservationTurn(
     ========================================
     ''')
     user_id = request.session.get('user_id')
-    print(reservation_id)
-    print(user_id)
 
     sql_reservation = text('''
         select reservation_id, product_id
